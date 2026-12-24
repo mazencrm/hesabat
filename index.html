@@ -604,7 +604,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 (function () {
   'use strict';
 
-  var KEY = 'hesabat.v2';
+  var KEY = 'hesabat.v2';           /* يتبدل في نسخة /blank/ */
+  var SEED_ON = true;               /* يتبدل في نسخة /blank/ */
   var UNITS = ['متر', 'ألف', 'عدد'];
 
   var state = {
@@ -805,7 +806,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         state.settings.currency = String(data.settings.currency || 'ج.م').slice(0, 6) || 'ج.م';
       }
       /* بيانات محفوظة فاضية من نسخة قديمة (من غير علامة التهيئة) = أول فتحة حقيقية */
-      if (data.initialized !== true && countRows(state.sheets) === 0) {
+      if (SEED_ON && data.initialized !== true && countRows(state.sheets) === 0) {
         state.sheets = seedSheets().map(normalizeSheet);
         state.activeId = state.sheets[0].id;
         state.initialized = true;
@@ -813,9 +814,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       } else {
         state.initialized = true;
       }
-    } else {
+    } else if (SEED_ON) {
       /* أول مرة يفتح التطبيق: البيانات الأولية */
       state.sheets = seedSheets().map(normalizeSheet);
+      state.activeId = state.sheets[0].id;
+      state.initialized = true;
+      save();
+    } else {
+      /* النسخة الفاضية: شيت واحد فاضي */
+      state.sheets = [blankSheet('شيت 1')];
       state.activeId = state.sheets[0].id;
       state.initialized = true;
       save();
