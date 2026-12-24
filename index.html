@@ -482,6 +482,10 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V5M8 8l4-4 4 4M5 19h14"/></svg></span>
         <span class="txt"><b>استيراد من ملف</b><span>استرجع نسخة قديمة أو انقل بياناتك لجهاز تاني</span></span>
       </button>
+      <button class="datarow" id="doWipe" type="button">
+        <span class="ico" style="color:var(--red);background:var(--red-soft)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span>
+        <span class="txt"><b>مسح كل البيانات</b><span>يمسح كل الشيتات والصفوف ويبدأ من الأول</span></span>
+      </button>
       <div class="note-box">
         <b>البيانات محفوظة على جهازك بس</b> (في المتصفح)، مفيش سيرفر ولا حساب. لو مسحت بيانات المتصفح هتروح، فخد نسخة احتياطية كل فترة.
       </div>
@@ -522,7 +526,8 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
     filter: { mode: 'month', ym: null, from: '', to: '' },
     editingRowId: null,
     editingSheetId: null,
-    lastBackup: null
+    lastBackup: null,
+    initialized: false
   };
 
   /* ---------- أدوات ---------- */
@@ -620,26 +625,77 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
     return out;
   }
 
+
+  /* ---------- بيانات أول مرة ---------- */
+  function countRows(sheets) {
+    var n = 0;
+    (sheets || []).forEach(function (s) { n += (s.rows || []).length; });
+    return n;
+  }
+
+  function seedSheets() {
+    function r(date, client, qty) {
+      return { id: uid('r_'), date: date, client: client, qty: qty, price: null, note: '', extra: {}, createdAt: 0 };
+    }
+    return [
+      {
+        id: uid('s_'), name: 'البودرة', unit: 'متر', price: 350, cols: [], showNote: true,
+        rows: [
+          r('2026-12-22', 'مصنع البنيان', 240),
+          r('2026-12-22', 'مصنع الرضا', 180),
+          r('2026-12-23', 'مصنع الرضا', 180),
+          r('2026-12-23', 'مصنع البنيان', 180),
+          r('2026-12-24', 'مصنع البنيان', 120),
+          r('2026-12-24', 'العزيزي بريك', 120),
+          r('2026-12-24', 'الهلال', 60)
+        ]
+      },
+      {
+        id: uid('s_'), name: 'الطوب', unit: 'ألف', price: 3150, cols: [], showNote: true,
+        rows: [
+          r('2026-12-22', 'مهندس محمود', 34000),
+          r('2026-12-22', 'مهندس محمود', 21000),
+          r('2026-12-23', 'النهضة', 16800)
+        ]
+      }
+    ];
+  }
+
   function load() {
     state.filter.ym = todayISO().slice(0, 7);
+    var data = null;
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) {
-        var d = JSON.parse(raw);
-        if (d && Array.isArray(d.sheets) && d.sheets.length) {
-          state.sheets = d.sheets.map(normalizeSheet);
-          if (d.activeId) state.activeId = String(d.activeId);
-          if (d.filter && typeof d.filter === 'object') {
-            var f = d.filter;
-            state.filter.mode = ['month', 'all', 'range'].indexOf(f.mode) >= 0 ? f.mode : 'month';
-            if (f.ym) state.filter.ym = String(f.ym).slice(0, 7);
-            state.filter.from = f.from ? String(f.from).slice(0, 10) : '';
-            state.filter.to = f.to ? String(f.to).slice(0, 10) : '';
-          }
-        }
-        if (d && d.lastBackup) state.lastBackup = String(d.lastBackup);
-      }
+      if (raw) data = JSON.parse(raw);
     } catch (e) { console.warn('مش قادر أقرأ البيانات المحفوظة', e); }
+
+    if (data && Array.isArray(data.sheets) && data.sheets.length) {
+      state.sheets = data.sheets.map(normalizeSheet);
+      if (data.activeId) state.activeId = String(data.activeId);
+      if (data.filter && typeof data.filter === 'object') {
+        var f = data.filter;
+        state.filter.mode = ['month', 'all', 'range'].indexOf(f.mode) >= 0 ? f.mode : 'month';
+        if (f.ym) state.filter.ym = String(f.ym).slice(0, 7);
+        state.filter.from = f.from ? String(f.from).slice(0, 10) : '';
+        state.filter.to = f.to ? String(f.to).slice(0, 10) : '';
+      }
+      if (data.lastBackup) state.lastBackup = String(data.lastBackup);
+      /* بيانات محفوظة فاضية من نسخة قديمة (من غير علامة التهيئة) = أول فتحة حقيقية */
+      if (data.initialized !== true && countRows(state.sheets) === 0) {
+        state.sheets = seedSheets().map(normalizeSheet);
+        state.activeId = state.sheets[0].id;
+        state.initialized = true;
+        save();
+      } else {
+        state.initialized = true;
+      }
+    } else {
+      /* أول مرة يفتح التطبيق: البيانات الأولية */
+      state.sheets = seedSheets().map(normalizeSheet);
+      state.activeId = state.sheets[0].id;
+      state.initialized = true;
+      save();
+    }
     if (!state.sheets.length) state.sheets = [blankSheet('شيت 1')];
     if (!findSheet(state.activeId)) state.activeId = state.sheets[0].id;
   }
@@ -648,6 +704,7 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
     try {
       localStorage.setItem(KEY, JSON.stringify({
         app: 'hesabat', v: 2, savedAt: new Date().toISOString(),
+        initialized: true,
         lastBackup: state.lastBackup,
         activeId: state.activeId,
         filter: state.filter,
@@ -1179,6 +1236,18 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
     reader.readAsText(file);
   }
 
+  function clearAllData() {
+    state.sheets = [blankSheet('شيت 1')];
+    state.activeId = state.sheets[0].id;
+    state.initialized = true;
+    state.filter.mode = 'month';
+    state.filter.ym = todayISO().slice(0, 7);
+    state.filter.from = '';
+    state.filter.to = '';
+    save();
+    renderAll();
+  }
+
   function renderDataSheet() {
     var rows = 0, sheets = state.sheets.length;
     state.sheets.forEach(function (s) { rows += s.rows.length; });
@@ -1296,6 +1365,22 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
 
     $('#doExport').addEventListener('click', exportBackup);
     $('#doImport').addEventListener('click', function () { $('#importFile').click(); });
+    $('#doWipe').addEventListener('click', function () {
+      dialog({
+        title: 'مسح كل البيانات',
+        text: 'هيتمسح كل الشيتات والصفوف من على الجهاز، ومش هترجع تاني. لو محتاجها، نزّل نسخة احتياطية الأول.',
+        actions: [
+          {
+            label: 'امسح كل حاجة', style: 'btn-ghost-danger', onClick: function () {
+              clearAllData();
+              renderDataSheet();
+              toast('اتمسحت كل البيانات');
+            }
+          },
+          { label: 'إلغاء', style: '', onClick: function () { } }
+        ]
+      });
+    });
     $('#importFile').addEventListener('change', function () {
       var f = this.files && this.files[0];
       if (f) importFile(f);
