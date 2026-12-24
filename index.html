@@ -311,6 +311,13 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
 .mgbadge{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:99px;padding:2px 7px;flex:none}
 .mgempty{padding:12px;font-size:11.5px;color:var(--muted);text-align:center}
 .mini-btn[disabled]{opacity:.35;pointer-events:none}
+
+/* ===== تثبيت التطبيق ===== */
+.install-card{display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft)}
+.install-card .btn{height:44px;width:100%}
+.install-card .btn.installed{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line);box-shadow:none;opacity:1}
+.install-hint{font-size:11.5px;line-height:1.65;color:var(--ink-2)}
+.install-hint b{font-weight:800}
 </style>
 </head>
 <body>
@@ -456,6 +463,12 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
             <label for="stCur">العملة</label>
             <input type="text" id="stCur" maxlength="6" placeholder="ج.م">
           </div>
+        </div>
+
+        <div class="sec-title">التطبيق</div>
+        <div class="install-card">
+          <button class="btn btn-primary" id="btnInstall" type="button">تثبيت التطبيق</button>
+          <div class="install-hint" id="installHint"></div>
         </div>
 
         <div class="sec-title">الشيتات</div>
@@ -1221,6 +1234,46 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $('#colList').innerHTML = h || '<div class="mgempty">مفيش أعمدة</div>';
   }
 
+  /* ---------- تثبيت التطبيق ---------- */
+  var installPrompt = null;
+  var appInstalled = false;
+
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator.standalone === true) return true;
+    } catch (e) { }
+    return false;
+  }
+
+  function isIOS() {
+    var ua = String(navigator.userAgent || '');
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  }
+
+  function updateInstallUI() {
+    var btn = $('#btnInstall'), hint = $('#installHint');
+    if (!btn || !hint) return;
+    if (isStandalone() || appInstalled) {
+      btn.textContent = 'التطبيق متثبت';
+      btn.disabled = true;
+      btn.classList.add('installed');
+      hint.textContent = 'التطبيق متثبت على جهازك وبيفتح من الشاشة الرئيسية.';
+      return;
+    }
+    btn.disabled = false;
+    btn.classList.remove('installed');
+    btn.textContent = 'تثبيت التطبيق';
+    if (installPrompt) {
+      hint.textContent = 'دوس على الزرار وهيفتحلك نافذة التثبيت بتاعة المتصفح.';
+    } else if (isIOS()) {
+      hint.innerHTML = 'على الآيفون من سفاري: دوس على زرار المشاركة تحت، وبعدين <b>«إضافة إلى الشاشة الرئيسية»</b>.';
+    } else {
+      hint.textContent = 'من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+    }
+  }
+
   function fillSheetFields() {
     var sheet = activeSheet();
     state.editingSheetId = sheet.id;
@@ -1237,6 +1290,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     fillSheetFields();
     renderSheetMgmt();
     renderColList(activeSheet());
+    updateInstallUI();
     openOverlay($('#setSheet'));
   }
 
@@ -1901,6 +1955,31 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (act === 'toggleCol') toggleColumn(key);
       if (act === 'upCol') moveColumn(key, -1);
       if (act === 'downCol') moveColumn(key, 1);
+    });
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      installPrompt = e;
+      updateInstallUI();
+    });
+    window.addEventListener('appinstalled', function () {
+      appInstalled = true;
+      installPrompt = null;
+      updateInstallUI();
+      toast('اتثبت التطبيق على جهازك');
+    });
+    $('#btnInstall').addEventListener('click', function () {
+      if (isStandalone() || appInstalled) { toast('التطبيق متثبت بالفعل'); return; }
+      if (!installPrompt) {
+        toast(isIOS() ? 'من المشاركة اختار «إضافة إلى الشاشة الرئيسية»' : 'من قائمة المتصفح اختار «تثبيت التطبيق»');
+        return;
+      }
+      var p = installPrompt;
+      installPrompt = null;
+      p.prompt();
+      var done = function () { updateInstallUI(); };
+      if (p.userChoice && p.userChoice.then) p.userChoice.then(done, done);
+      else setTimeout(done, 500);
     });
 
     $('#btnImport').addEventListener('click', function () { $('#importXl').click(); });
