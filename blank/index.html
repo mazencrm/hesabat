@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حساباتي</title>
 <meta name="description" content="حساباتي: شيتات حسابات عربي، كل شيت بأعمدة وإجمالي تلقائي، مع فلترة بالتاريخ وحفظ على الجهاز.">
@@ -481,7 +482,7 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
         <div class="sec-title">الشيت الحالي</div>
         <div class="field">
           <label for="setName">اسم الشيت</label>
-          <input type="text" id="setName" maxlength="30" placeholder="مثال: البودرة">
+          <input type="text" id="setName" maxlength="30" placeholder="مثال: المبيعات">
         </div>
         <div class="fields two">
           <div class="field">
@@ -754,33 +755,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return n;
   }
 
-  function seedSheets() {
-    function r(date, client, qty) {
-      return { id: uid('r_'), date: date, client: client, qty: qty, price: null, note: '', extra: {}, createdAt: 0 };
-    }
-    return [
-      {
-        id: uid('s_'), name: 'البودرة', unit: 'متر', price: 350, cols: [], showNote: true,
-        rows: [
-          r('2026-12-22', 'مصنع البنيان', 240),
-          r('2026-12-22', 'مصنع الرضا', 180),
-          r('2026-12-23', 'مصنع الرضا', 180),
-          r('2026-12-23', 'مصنع البنيان', 180),
-          r('2026-12-24', 'مصنع البنيان', 120),
-          r('2026-12-24', 'العزيزي بريك', 120),
-          r('2026-12-24', 'الهلال', 60)
-        ]
-      },
-      {
-        id: uid('s_'), name: 'الطوب', unit: 'ألف', price: 3150, cols: [], showNote: true,
-        rows: [
-          r('2026-12-22', 'مهندس محمود', 34000),
-          r('2026-12-22', 'مهندس محمود', 21000),
-          r('2026-12-23', 'النهضة', 16800)
-        ]
-      }
-    ];
-  }
+  function seedSheets() { return []; }
 
   function load() {
     state.filter.ym = todayISO().slice(0, 7);
