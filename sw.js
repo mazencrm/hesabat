@@ -1,4 +1,4 @@
-const CACHE = 'hesabat-v10';
+const CACHE = 'hesabat-v11';
 const ASSETS = [
   './',
   './index.html',
