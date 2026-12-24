@@ -138,7 +138,7 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
 }
 .trow.money .k{color:var(--gold-deep);font-weight:700}
 .trow.money b{font-size:16px;font-weight:800;color:var(--gold-deep)}
-.trow.money b .cur{font-size:10.5px;font-weight:700;margin-inline-start:3px;opacity:.9}
+.trow.money b .cur{font-size:11.5px;font-weight:700;margin-inline-start:3px;opacity:.9}
 .num{direction:ltr;unicode-bidi:isolate}
 .trow .hint{font-size:10.5px;color:var(--muted);font-weight:600}
 
@@ -156,7 +156,7 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
 .grand-head .k{font-size:12px;font-weight:600;color:rgba(255,255,255,.74)}
 .grand-head b{font-size:27px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .grand-head b .num{direction:ltr;unicode-bidi:isolate}
-.grand-head b .cur{font-size:12px;font-weight:600;color:rgba(255,255,255,.66);margin-inline-start:4px}
+.grand-head b .cur{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.66);margin-inline-start:4px}
 .grand-list{margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.15);position:relative}
 .grand-list .g{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 0;font-size:12px}
 .grand-list .g span{color:rgba(255,255,255,.78);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -275,6 +275,19 @@ td.x{color:var(--ink-2);font-size:11px;overflow:hidden;text-overflow:ellipsis}
 .dlg .acts .btn{height:44px;font-size:13.5px}
 .dlg .acts.col{flex-direction:column}
 .dlg .acts .btn.wide{flex:1 1 auto;width:100%}
+
+/* ===== شاشات كبيرة: نخلي التطبيق في نص الشاشة ===== */
+@media (min-width:900px){
+  html{background:#E7ECF4}
+  body{max-width:840px;margin:0 auto;min-height:100vh;background:var(--bg);
+    box-shadow:0 0 0 1px var(--line),0 26px 70px rgba(9,23,48,.13)}
+  .app-header{padding-inline:18px}
+  .tabs,.filterbar,.rangebar,.sheetcard,.grand{padding-inline:18px}
+  .sheetcard{margin-inline:18px;padding-inline:0}
+  .grand{margin-inline:18px;padding-inline:16px}
+  .fab{inset-inline-end:calc(50vw - 420px + 18px)}
+  .toast{inset-inline:calc(50vw - 420px + 16px)}
+}
 </style>
 </head>
 <body>
