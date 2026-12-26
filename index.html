@@ -2843,7 +2843,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         '<button class="icon-btn sm" id="clientBack" type="button" aria-label="رجوع">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
-        '<div class="ctitle"><b>' + esc(name) + '</b><span dir="ltr">' + esc(meta.phone || 'بدون موبايل') + '</span></div>' +
+        '<div class="ctitle"><b>' + esc(name) + '</b>' + (meta.phone ? '<span dir="ltr">' + esc(meta.phone) + '</span>' : '') + '</div>' +
         '<span class="chip">' + esc(clientType(name)) + '</span>' +
       '</div>' +
       '<div class="balcard">' +
