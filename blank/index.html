@@ -427,14 +427,14 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .balrow b .cur{font-size:12px;font-weight:700;color:var(--muted)}
 .balsub{font-size:11.5px;color:var(--muted);font-weight:600}
 .ledger7{table-layout:fixed;width:100%}
-.ledger7 th,.ledger7 td{padding:7px 3px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ledger7 th,.ledger7 td{padding:7px 2px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ledger7 th{font-size:9.6px;line-height:1.25;white-space:normal;text-align:center}
-.ledger7 th:nth-child(1),.ledger7 td:nth-child(1){width:40px}
-.ledger7 th:nth-child(2),.ledger7 td:nth-child(2){width:52px}
-.ledger7 th:nth-child(4),.ledger7 td:nth-child(4){width:54px}
-.ledger7 th:nth-child(5),.ledger7 td:nth-child(5){width:56px}
-.ledger7 th:nth-child(6),.ledger7 td:nth-child(6){width:56px}
-.ledger7 th:nth-child(7),.ledger7 td:nth-child(7){width:60px}
+.ledger7 th:nth-child(1),.ledger7 td:nth-child(1){width:32px}
+.ledger7 th:nth-child(2),.ledger7 td:nth-child(2){width:44px}
+.ledger7 th:nth-child(4),.ledger7 td:nth-child(4){width:46px}
+.ledger7 th:nth-child(5),.ledger7 td:nth-child(5){width:50px}
+.ledger7 th:nth-child(6),.ledger7 td:nth-child(6){width:50px}
+.ledger7 th:nth-child(7),.ledger7 td:nth-child(7){width:54px}
 .ledger7 .lbl{white-space:normal;line-height:1.35;color:var(--ink-2);overflow:visible}
 .ledger7 td:nth-child(4){white-space:normal;line-height:1.3;text-align:center}
 .ledger7 .n,.ledger7 .t{font-variant-numeric:tabular-nums}
@@ -453,6 +453,45 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .sumtable .totalrow td{border-top:2px solid var(--line);font-weight:800;background:var(--bg)}
 .seg3 .seg{font-size:11.5px;padding:8px 6px}
 .mvhint{font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.5}
+
+/* ===== العملاء — نسخة هادية ===== */
+.cbar{display:flex;align-items:center;gap:10px;margin:14px 14px 10px}
+.ctitle{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ctitle b{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctitle span{font-size:11.5px;color:var(--muted);font-weight:600}
+.chip{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 9px;flex:none;white-space:nowrap}
+.balcard{margin:0 14px 10px;padding:16px 16px 14px;border-radius:16px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.balcard .k{font-size:11.5px;font-weight:700;color:var(--muted)}
+.balcard .k i{font-style:normal;color:var(--accent);font-weight:800}
+.balcard b{font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.balcard b .cur{font-size:12px;font-weight:700;color:var(--muted)}
+.crow{display:flex;gap:8px;margin:0 14px 12px}
+.crow .btn{flex:1;padding:11px 6px;font-size:12.5px}
+.btn-line{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.lcard{margin:0 14px 14px;padding:0;overflow:hidden}
+.lhint{padding:9px 12px;border-top:1px solid var(--line);font-size:10.8px;color:var(--muted);font-weight:600}
+.ctable{table-layout:fixed;width:100%}
+.ctable th,.ctable td{padding:11px 6px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctable th{font-size:10px;color:var(--muted);font-weight:700;text-align:start}
+.ctable td.cnm{font-weight:700;color:var(--ink)}
+.ctable td.cph{color:var(--ink-2);font-size:11px}
+.ctable td.cty{text-align:center}
+.ctable td.rm{font-variant-numeric:tabular-nums;color:var(--ink-2);text-align:center}
+.ctable td.bal{font-weight:800;color:var(--ink);text-align:center}
+.ctable td.ced{text-align:center}
+.ctable th:nth-child(2){width:58px}
+.ctable th:nth-child(3){width:54px}
+.ctable th:nth-child(4){width:54px}
+.ctable th:nth-child(5){width:62px}
+.ctable th:nth-child(6){width:28px}
+.ctable td.cnm .sub{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px}
+.ctable .chip{font-size:10px;font-weight:700;padding:0;background:none;border:0;color:#5B6B80;white-space:nowrap}
+.ctable tbody tr[data-client]{cursor:pointer}
+.ctable tbody tr[data-client]:active{background:var(--bg)}
+.ctable .totalrow td{border-top:2px solid var(--line);font-weight:800;background:var(--bg);color:var(--ink)}
+.icon-btn.xs{width:26px;height:26px;border-radius:8px}
+.icon-btn.xs svg{width:13px;height:13px}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-size:14px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -613,6 +652,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
             <button class="seg on" data-mt="payment" type="button">سداد دفعة</button>
             <button class="seg" data-mt="return" type="button">مرتجع / خصم</button>
             <button class="seg" data-mt="opening" type="button">رصيد سابق</button>
+            <button class="seg" data-mt="sale" type="button">مبيعات</button>
           </div>
         </div>
         <div class="fields two">
@@ -645,6 +685,48 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <div class="sheet-foot">
       <button class="btn btn-primary" id="mvSave" type="button">حفظ</button>
       <button class="btn btn-ghost-danger" id="mvDelete" type="button" style="display:none">حذف</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== بيانات العميل ===== -->
+<div class="overlay" id="clientSheet">
+  <div class="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div class="sheet-title-row">
+        <span class="sheet-title" id="clTitle">بيانات العميل</span>
+        <button class="close-btn" data-close aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="fields">
+        <div class="field">
+          <label for="clName">اسم العميل</label>
+          <input type="text" id="clName" maxlength="40" placeholder="اسم العميل">
+        </div>
+        <div class="field">
+          <label for="clPhone">الموبايل</label>
+          <input type="text" id="clPhone" maxlength="24" inputmode="tel" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="field">
+          <label for="clType">النوع</label>
+          <select id="clType">
+            <option value="">تلقائي من الشيتات</option>
+            <option value="بودرة">بودرة</option>
+            <option value="طوب">طوب</option>
+            <option value="الاتنين">الاتنين</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn btn-primary" id="clSave" type="button">حفظ</button>
+      <button class="btn btn-ghost-danger" id="clDelete" type="button" style="display:none">حذف العميل</button>
     </div>
   </div>
 </div>
@@ -821,8 +903,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var LKEY = 'hesabat.blank.ledger.v1';   /* مفتاح منفصل لحركات الأستاذ — يتبدل في نسخة /blank/ */
 
   var ledger = { v: 1, clients: {}, moves: [] };
-  var MOVE_LABEL = { payment: 'سداد دفعة', return: 'مرتجع / خصم مسموح به', opening: 'رصيد سابق مرحل' };
-  var MOVE_SIDE = { payment: 'credit', return: 'credit', opening: 'debit' };
+  var MOVE_LABEL = { payment: 'سداد دفعة', return: 'مرتجع / خصم مسموح به', opening: 'رصيد سابق مرحل', sale: 'مبيعات' };
+  var MOVE_SIDE = { payment: 'credit', return: 'credit', opening: 'debit', sale: 'debit' };
 
   var state = {
     sheets: [],
@@ -838,6 +920,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     report: 'month',
     client: null,
     editingMoveId: null,
+    editingClient: null,
     moveType: 'payment',
     settings: { appName: 'حساباتي', currency: 'ج.م' }
   };
@@ -2124,6 +2207,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (e.target.closest('#clientBack')) { closeClient(); return; }
       if (e.target.closest('#expClientXl')) { exportClientExcel(); return; }
       if (e.target.closest('#clientAddMove')) { openMoveSheet(null); return; }
+      if (e.target.closest('#clientEdit')) { openClientSheet(state.client); return; }
       var tr = e.target.closest('tr[data-crow]');
       if (tr) {
         if (tr.getAttribute('data-kind') === 'move') { openMoveSheet(tr.getAttribute('data-crow')); return; }
@@ -2144,9 +2228,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     /* ملخص العملاء */
     $('#viewClients').addEventListener('click', function (e) {
       if (e.target.closest('#expLedgerXl')) { exportLedgerWorkbook(); return; }
+      if (e.target.closest('#clientAdd')) { openClientSheet(null); return; }
+      var ed = e.target.closest('[data-edit-client]');
+      if (ed) { openClientSheet(ed.getAttribute('data-edit-client')); return; }
       var tr = e.target.closest('tr[data-client]');
       if (tr) openClient(tr.getAttribute('data-client'));
     });
+
+    /* بيانات العميل */
+    $('#clSave').addEventListener('click', saveClient);
+    $('#clDelete').addEventListener('click', deleteClient);
 
     /* حركة على الحساب */
     $('#moveType').addEventListener('click', function (e) {
@@ -2533,10 +2624,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         Object.keys(d.clients).forEach(function (k) {
           var c = d.clients[k];
           if (!c || typeof c !== 'object') return;
+          var tp = String(c.type || '');
           ledger.clients[k] = {
             name: String(c.name || '').slice(0, 40),
             phone: String(c.phone || '').slice(0, 24),
-            addr: String(c.addr || '').slice(0, 60)
+            addr: String(c.addr || '').slice(0, 60),
+            type: ['بودرة', 'طوب', 'الاتنين'].indexOf(tp) >= 0 ? tp : ''
           };
         });
       }
@@ -2567,7 +2660,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
   function clientMeta(name) {
     var k = ckey(name);
-    if (!ledger.clients[k]) ledger.clients[k] = { name: String(name || '').trim(), phone: '', addr: '' };
+    if (!ledger.clients[k]) ledger.clients[k] = { name: String(name || '').trim(), phone: '', addr: '', type: '' };
     if (!ledger.clients[k].name) ledger.clients[k].name = String(name || '').trim();
     return ledger.clients[k];
   }
@@ -2674,55 +2767,73 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     setView('sheet');
   }
 
+  /* نوع العميل: بيتحدد تلقائي من الشيتات، وينفع يتعدل يدوي */
+  function autoClientType(name) {
+    var k = ckey(name), hasPow = false, hasBrick = false;
+    state.sheets.forEach(function (sh) {
+      var nm = String(sh.name || '');
+      var isPow = nm.indexOf('بودرة') >= 0;
+      var isBrick = nm.indexOf('طوب') >= 0;
+      (sh.rows || []).forEach(function (r) {
+        if (ckey(r.client) !== k) return;
+        if (isPow) hasPow = true;
+        if (isBrick) hasBrick = true;
+      });
+    });
+    if (hasPow && hasBrick) return 'الاتنين';
+    if (hasPow) return 'بودرة';
+    if (hasBrick) return 'طوب';
+    return '';
+  }
+  function clientType(name) {
+    var meta = clientMeta(name);
+    if (meta.type) return meta.type;
+    return autoClientType(name) || '—';
+  }
+
+  /* ---------- صفحة العميل = كشف حساب أستاذ ---------- */
   function renderClient() {
     var box = $('#viewClient');
     if (!box) return;
     var name = state.client || '';
     var meta = clientMeta(name);
     var l = clientLedger(name);
+    var side = l.balance > 0 ? 'عليه' : (l.balance < 0 ? 'له' : 'متصفّي');
     var rowsHtml = l.rows.map(function (r) {
-      var cls = r.kind === 'move' ? ' class="mvrow"' : '';
-      return '<tr' + cls + ' data-crow="' + esc(r.id) + '" data-kind="' + esc(r.kind) + '"' +
+      return '<tr class="' + (r.kind === 'move' ? 'mvrow' : 'slrow') + '" data-crow="' + esc(r.id) + '" data-kind="' + esc(r.kind) + '"' +
         (r.sheetId ? ' data-csheet="' + esc(r.sheetId) + '"' : '') + '>' +
         '<td class="d">' + esc(shortDate(r.date)) + '</td>' +
         '<td class="x">' + esc(r.doc) + '</td>' +
         '<td class="lbl">' + esc(r.desc) + '</td>' +
-        '<td class="x">' + esc(r.qty) + '</td>' +
+        '<td class="x q">' + esc(r.qty) + '</td>' +
         '<td class="n" dir="ltr">' + (r.debit ? fmt(r.debit) : '—') + '</td>' +
         '<td class="n" dir="ltr">' + (r.credit ? fmt(r.credit) : '—') + '</td>' +
         '<td class="t" dir="ltr">' + fmt(r.balance) + '</td></tr>';
     }).join('');
-    if (!rowsHtml) rowsHtml = '<tr><td colspan="7" class="rempty">مفيش حركات للعميل ده</td></tr>';
+    if (!rowsHtml) rowsHtml = '<tr><td colspan="7" class="rempty">مفيش حركات للعميل ده — اضغط «+ صف»</td></tr>';
 
     box.innerHTML =
-      '<div class="clientbar">' +
+      '<div class="cbar">' +
         '<button class="icon-btn sm" id="clientBack" type="button" aria-label="رجوع">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>' +
         '</button>' +
-        '<div class="clientttl"><b>' + esc(name) + '</b><span>كشف حساب أستاذ عميل</span></div>' +
-        '<button class="btn btn-primary sm-btn" id="clientAddMove" type="button">+ حركة</button>' +
+        '<div class="ctitle"><b>' + esc(name) + '</b><span dir="ltr">' + esc(meta.phone || 'بدون موبايل') + '</span></div>' +
+        '<span class="chip">' + esc(clientType(name)) + '</span>' +
       '</div>' +
-      '<div class="kpis">' +
-        '<div class="kpi gold"><span class="k">الرصيد الحالي المستحق</span><b>' + fmt(l.balance) + ' <span class="cur">' + esc(cur()) + '</span></b><span class="sub2">' + fmt(l.rows.length) + ' حركة</span></div>' +
-        '<div class="kpi"><span class="k">إجمالي المسحوبات (مدين)</span><b>' + fmt(l.debit) + '</b></div>' +
-        '<div class="kpi"><span class="k">إجمالي المدفوعات (دائن)</span><b>' + fmt(l.credit) + '</b></div>' +
-        '<div class="kpi"><span class="k">إجمالي الكمية</span><b>' + fmt(l.qty) + '</b><span class="sub2">' + esc(l.units.length === 1 ? l.units[0] : (l.units.length ? 'مختلطة' : '—')) + '</span></div>' +
+      '<div class="balcard">' +
+        '<span class="k">الرصيد المستحق <i>' + side + '</i></span>' +
+        '<b dir="ltr">' + fmt(Math.abs(l.balance)) + ' <span class="cur">' + esc(cur()) + '</span></b>' +
       '</div>' +
-      (l.sheets.length > 1 ? '<div class="card"><div class="cardhead"><b>إجمالي كل شيت</b><span>' + fmt(l.sheets.length) + ' شيت</span></div>' +
-        '<div class="grand-list mini">' + l.sheets.map(function (x) {
-          return '<div class="g"><span>' + esc(x.name) + '<span class="u">' + esc(x.unit) + ' · ' + fmt(x.count) + ' صف</span></span><b>' + fmt(x.money) + '</b></div>';
-        }).join('') + '</div></div>' : '') +
-      '<div class="card"><div class="cardhead"><b>بيانات العميل</b><span>بتتحفظ تلقائي</span></div>' +
-        '<div class="fields two" style="padding:0 12px 12px">' +
-          '<div class="field"><label for="clPhone">الموبايل</label><input type="text" id="clPhone" maxlength="24" placeholder="01xxxxxxxxx" value="' + esc(meta.phone) + '"></div>' +
-          '<div class="field"><label for="clAddr">العنوان / ملاحظة</label><input type="text" id="clAddr" maxlength="60" placeholder="مثال: موقع التجمع" value="' + esc(meta.addr) + '"></div>' +
-        '</div></div>' +
-      '<div class="card"><div class="cardhead"><b>كشف الحساب</b><span>مرتّب بالتاريخ · الرصيد تلقائي</span></div>' +
-        '<div class="tablewrap"><table class="rtable ledger7"><thead><tr>' +
-          '<th>التاريخ</th><th>المستند</th><th>البيان</th><th>الكمية</th><th>مدين</th><th>دائن</th><th>الرصيد</th>' +
-        '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div></div>' +
-      '<div class="card"><div class="cardhead"><b>تصدير</b><span>Excel بنفس شكل الملف</span></div>' +
-        '<div class="exprow"><button class="btn btn-primary" id="expClientXl" type="button">تصدير كشف الحساب Excel</button></div></div>';
+      '<div class="crow">' +
+        '<button class="btn btn-primary" id="clientAddMove" type="button">+ صف</button>' +
+        '<button class="btn btn-line" id="clientEdit" type="button">بيانات العميل</button>' +
+        '<button class="btn btn-line" id="expClientXl" type="button">Excel</button>' +
+      '</div>' +
+      '<div class="card lcard"><div class="tablewrap"><table class="rtable ledger7"><thead><tr>' +
+        '<th>التاريخ</th><th>المستند</th><th>البيان</th><th>الكمية</th><th>مدين</th><th>دائن</th><th>الرصيد</th>' +
+      '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+      '<div class="lhint">مدين ' + fmt(l.debit) + ' · دائن ' + fmt(l.credit) + ' · دوس على أي صف لتعديله أو حذفه</div></div>';
+
   }
 
   /* ---------- ملخص العملاء ---------- */
@@ -2730,32 +2841,105 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var box = $('#viewClients');
     if (!box) return;
     var d = ledgerSummaryData();
-    var rows = d.list.map(function (x, i) {
+    var rows = d.list.map(function (x) {
+      var meta = clientMeta(x.name);
       return '<tr data-client="' + esc(x.name) + '">' +
-        '<td class="rn">' + fmt(i + 1) + '</td>' +
-        '<td class="rn">' + esc(x.name) + '</td>' +
-        '<td class="rm">' + fmt(x.debit) + '</td>' +
-        '<td class="rm">' + fmt(x.credit) + '</td>' +
-        '<td class="rm' + (x.balance > 0 ? ' due' : '') + '">' + fmt(x.balance) + '</td></tr>';
+        '<td class="cnm">' + esc(x.name) + (meta.phone ? '<span class="sub" dir="ltr">' + esc(meta.phone) + '</span>' : '') + '</td>' +
+        '<td class="cty"><span class="chip">' + esc(clientType(x.name)) + '</span></td>' +
+        '<td class="rm" dir="ltr">' + fmt(x.debit) + '</td>' +
+        '<td class="rm" dir="ltr">' + fmt(x.credit) + '</td>' +
+        '<td class="rm bal" dir="ltr">' + fmt(x.balance) + '</td>' +
+        '<td class="ced"><button class="icon-btn xs" data-edit-client="' + esc(x.name) + '" type="button" aria-label="تعديل بيانات العميل">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16v4z"/></svg>' +
+        '</button></td></tr>';
     }).join('');
-    if (!rows) rows = '<tr><td colspan="5" class="rempty">مفيش عملاء لسه</td></tr>';
+    if (!rows) rows = '<tr><td colspan="6" class="rempty">مفيش عملاء لسه — اضغط «+ عميل»</td></tr>';
+
     box.innerHTML =
-      '<div class="clientbar"><div class="clientttl"><b>ملخص العملاء</b><span>أرصدة كل العملاء · مدين / دائن</span></div></div>' +
-      '<div class="kpis">' +
-        '<div class="kpi gold"><span class="k">إجمالي المسحوبات (مدين)</span><b>' + fmt(d.total.debit) + '</b></div>' +
-        '<div class="kpi"><span class="k">إجمالي المدفوعات (دائن)</span><b>' + fmt(d.total.credit) + '</b></div>' +
-        '<div class="kpi"><span class="k">الرصيد المتبقي</span><b>' + fmt(d.total.balance) + '</b></div>' +
-        '<div class="kpi"><span class="k">عدد العملاء</span><b>' + fmt(d.list.length) + '</b></div>' +
+      '<div class="cbar"><div class="ctitle"><b>العملاء</b><span>' + fmt(d.list.length) + ' عميل</span></div>' +
+        '<button class="btn btn-primary sm-btn" id="clientAdd" type="button">+ عميل</button>' +
+        '<button class="btn btn-line sm-btn" id="expLedgerXl" type="button">Excel</button>' +
       '</div>' +
-      '<div class="card"><div class="cardhead"><b>أرصدة العملاء</b><span>' + fmt(d.list.length) + ' عميل</span></div>' +
-        '<div class="tablewrap"><table class="rtable sumtable"><thead><tr>' +
-          '<th>م</th><th>اسم العميل</th><th>مسحوبات (مدين)</th><th>مدفوعات (دائن)</th><th>الرصيد المتبقي</th>' +
-        '</tr></thead><tbody>' + rows +
-        '<tr class="totalrow"><td></td><td class="rn">الإجمالي العام</td><td class="rm">' + fmt(d.total.debit) + '</td>' +
-        '<td class="rm">' + fmt(d.total.credit) + '</td><td class="rm">' + fmt(d.total.balance) + '</td></tr>' +
-        '</tbody></table></div></div>' +
-      '<div class="card"><div class="cardhead"><b>تصدير</b><span>Excel: الملخص + كل العملاء</span></div>' +
-        '<div class="exprow"><button class="btn btn-primary" id="expLedgerXl" type="button">تصدير حساب الأستاذ Excel</button></div></div>';
+      '<div class="card lcard"><div class="tablewrap"><table class="rtable ctable"><thead><tr>' +
+        '<th>العميل</th><th>النوع</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th></th>' +
+      '</tr></thead><tbody>' + rows +
+        '<tr class="totalrow"><td class="cnm">الإجمالي</td><td></td>' +
+        '<td class="rm" dir="ltr">' + fmt(d.total.debit) + '</td>' +
+        '<td class="rm" dir="ltr">' + fmt(d.total.credit) + '</td>' +
+        '<td class="rm bal" dir="ltr">' + fmt(d.total.balance) + '</td><td></td></tr>' +
+      '</tbody></table></div>' +
+      '<div class="lhint">النوع بيتحدد من شيتات العميل — اضغط ✎ لتعديل بياناته</div></div>';
+  }
+
+  /* ---------- بيانات العميل (إضافة / تعديل) ---------- */
+  function openClientSheet(name) {
+    var isNew = !name;
+    state.editingClient = isNew ? null : String(name);
+    var meta = isNew ? { name: '', phone: '', addr: '', type: '' } : clientMeta(name);
+    $('#clTitle').textContent = isNew ? 'عميل جديد' : 'بيانات العميل';
+    $('#clName').value = isNew ? '' : meta.name || name;
+    $('#clPhone').value = meta.phone || '';
+    $('#clType').value = meta.type || (isNew ? '' : autoClientType(name)) || '';
+    $('#clName').classList.remove('err');
+    $('#clDelete').style.display = isNew ? 'none' : '';
+    openOverlay($('#clientSheet'));
+  }
+
+  function saveClient() {
+    var name = $('#clName').value.trim();
+    if (!name) { $('#clName').classList.add('err'); toast('اكتب اسم العميل'); return; }
+    var phone = $('#clPhone').value.trim();
+    var type = $('#clType').value;
+    if (state.editingClient) {
+      var oldK = ckey(state.editingClient);
+      var meta = clientMeta(state.editingClient);
+      var newK = ckey(name);
+      meta.name = name;
+      meta.phone = phone;
+      meta.type = type;
+      if (newK !== oldK) {
+        ledger.clients[newK] = meta;
+        delete ledger.clients[oldK];
+        ledger.moves.forEach(function (m) { if (m.client === oldK) { m.client = newK; m.name = name; } });
+        if (state.client && ckey(state.client) === oldK) state.client = name;
+      }
+    } else {
+      var m2 = clientMeta(name);
+      m2.name = name;
+      m2.phone = phone;
+      m2.type = type;
+    }
+    saveLedger();
+    closeOverlay($('#clientSheet'));
+    renderClients();
+    if (state.view === 'client') renderClient();
+    toast('اتحفظت بيانات العميل');
+  }
+
+  function deleteClient() {
+    if (!state.editingClient) return;
+    var k = ckey(state.editingClient);
+    var hasSales = false;
+    state.sheets.forEach(function (sh) {
+      (sh.rows || []).forEach(function (r) { if (ckey(r.client) === k) hasSales = true; });
+    });
+    if (hasSales) { toast('العميل ده ليه صفوف في الشيتات — امسح صفوفه الأول'); return; }
+    dialog({
+      title: 'حذف العميل',
+      text: 'هيتشال العميل وحركاته من الأستاذ. الشيتات مش بتتأثر.',
+      actions: [
+        { label: 'احذف', style: 'btn-ghost-danger', onClick: function () {
+            delete ledger.clients[k];
+            ledger.moves = ledger.moves.filter(function (m) { return m.client !== k; });
+            saveLedger();
+            closeOverlay($('#clientSheet'));
+            if (state.client && ckey(state.client) === k) { state.client = null; setView('clients'); }
+            renderClients();
+            toast('اتشال العميل');
+          } },
+        { label: 'إلغاء', style: '', onClick: function () { } }
+      ]
+    });
   }
 
   /* ---------- حركة جديدة على حساب العميل ---------- */
