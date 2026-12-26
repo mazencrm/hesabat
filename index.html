@@ -492,6 +492,11 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .icon-btn.xs{width:26px;height:26px;border-radius:8px}
 .icon-btn.xs svg{width:13px;height:13px}
 select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font:inherit;font-size:14px;color:var(--ink)}
+
+/* زرار تصدير Excel تحت الجدول — بعرض الشاشة وبالأزرق */
+.xlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:0 14px 16px;height:48px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(3,43,90,.22)}
+.xlbtn:active{background:var(--accent-dark)}
+.xlbtn svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -2853,12 +2858,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       '<div class="crow">' +
         '<button class="btn btn-primary" id="clientAddMove" type="button">+ صف</button>' +
         '<button class="btn btn-line" id="clientEdit" type="button">بيانات العميل</button>' +
-        '<button class="btn btn-line" id="expClientXl" type="button">Excel</button>' +
       '</div>' +
       '<div class="card lcard"><div class="tablewrap"><table class="rtable ledger7"><thead><tr>' +
         '<th>التاريخ</th><th>المستند</th><th>البيان</th><th>الكمية</th><th>مدين</th><th>دائن</th><th>الرصيد</th>' +
       '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
-      '<div class="lhint">مدين ' + fmt(l.debit) + ' · دائن ' + fmt(l.credit) + ' · دوس على أي صف لتعديله أو حذفه</div></div>';
+      '<div class="lhint">مدين ' + fmt(l.debit) + ' · دائن ' + fmt(l.credit) + ' · دوس على أي صف لتعديله أو حذفه</div></div>' +
+      '<button class="xlbtn" id="expClientXl" type="button">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
+        'تصدير كشف الحساب Excel</button>';
 
   }
 
@@ -2884,7 +2891,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     box.innerHTML =
       '<div class="cbar"><div class="ctitle"><b>العملاء</b><span>' + fmt(d.list.length) + ' عميل</span></div>' +
         '<button class="btn btn-primary sm-btn" id="clientAdd" type="button">+ عميل</button>' +
-        '<button class="btn btn-line sm-btn" id="expLedgerXl" type="button">Excel</button>' +
       '</div>' +
       '<div class="card lcard"><div class="tablewrap"><table class="rtable ctable"><thead><tr>' +
         '<th>العميل</th><th>النوع</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th></th>' +
@@ -2894,7 +2900,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         '<td class="rm" dir="ltr">' + fmt(d.total.credit) + '</td>' +
         '<td class="rm bal" dir="ltr">' + fmt(d.total.balance) + '</td><td></td></tr>' +
       '</tbody></table></div>' +
-      '<div class="lhint">النوع بيتحدد من شيتات العميل — اضغط ✎ لتعديل بياناته</div></div>';
+      '<div class="lhint">النوع بيتحدد من شيتات العميل — اضغط ✎ لتعديل بياناته</div></div>' +
+      '<button class="xlbtn" id="expLedgerXl" type="button">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>' +
+        'تصدير حساب العملاء Excel</button>';
   }
 
   /* ---------- بيانات العميل (إضافة / تعديل) ---------- */
