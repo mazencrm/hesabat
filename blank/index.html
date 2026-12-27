@@ -497,6 +497,7 @@ select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:1
 .xlbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 28px);margin:0 14px 16px;height:48px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(3,43,90,.22)}
 .xlbtn:active{background:var(--accent-dark)}
 .xlbtn svg{width:17px;height:17px}
+#expSheetXl{margin-top:14px}
 </style>
 </head>
 <body>
@@ -560,6 +561,11 @@ select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:1
   <div class="tablewrap" id="tablewrap"></div>
   <div class="totals" id="totals"></div>
 </section>
+
+<button class="xlbtn" id="expSheetXl" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+  تصدير الشيت Excel
+</button>
 
 <section class="grand">
   <div class="grand-head">
@@ -2408,6 +2414,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $('#viewReports').addEventListener('click', function (e) {
       var seg = e.target.closest('[data-rep]');
       if (seg) { state.report = seg.getAttribute('data-rep'); renderReports(); return; }
+      if (e.target.closest('#expSheetXl')) { exportExcel(true); return; }
       if (e.target.closest('#expXlAll')) { exportExcel(false); return; }
       if (e.target.closest('#expXlOne')) { exportExcel(true); return; }
     });
